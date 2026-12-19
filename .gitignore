@@ -1,0 +1,25 @@
+# dependencies
+node_modules/
+.pnp*
+
+# next.js
+.next/
+out/
+build/
+next-env.d.ts
+*.tsbuildinfo
+
+# env (only .env.example is committed)
+.env*
+!.env.example
+
+# misc
+.DS_Store
+*.pem
+coverage/
+npm-debug.log*
+.vercel
+
+# generated dataset (upload to Kaggle, don't commit)
+ml/data/
+__pycache__/
