@@ -1,0 +1,546 @@
+{
+  "generatedAt": "2026-12-18T02:10:01.208Z",
+  "gitSha": null,
+  "seed": 7,
+  "scenarios": 300,
+  "faultFree": 30,
+  "model": {
+    "kind": "trained",
+    "created": "2026-12-17",
+    "trainedOn": "local (ml/train_local.py running kaggle_train.py unchanged)"
+  },
+  "configs": [
+    {
+      "name": "A",
+      "label": "rules only",
+      "detection": {
+        "precision": 1,
+        "recall": 0.9121,
+        "f1": 0.954,
+        "falseAlarmsPer1k": 0
+      },
+      "mttdSeconds": 16.637,
+      "mttrSeconds": 22.2179,
+      "recoverySuccess": 0.8567,
+      "firstActionSuccess": 0.9806,
+      "escalation": 0,
+      "rcaAccuracy": 0.9146
+    },
+    {
+      "name": "B",
+      "label": "rules + Isolation Forest",
+      "detection": {
+        "precision": 1,
+        "recall": 0.9842,
+        "f1": 0.992,
+        "falseAlarmsPer1k": 0.0123
+      },
+      "mttdSeconds": 12.4667,
+      "mttrSeconds": 28.5145,
+      "recoverySuccess": 0.92,
+      "firstActionSuccess": 0.8195,
+      "escalation": 0,
+      "rcaAccuracy": 0.92
+    },
+    {
+      "name": "C",
+      "label": "B + classifier diagnosis (learning on)",
+      "detection": {
+        "precision": 1,
+        "recall": 0.9842,
+        "f1": 0.992,
+        "falseAlarmsPer1k": 0.0123
+      },
+      "mttdSeconds": 12.4667,
+      "mttrSeconds": 21.9167,
+      "recoverySuccess": 1,
+      "firstActionSuccess": 0.9833,
+      "escalation": 0,
+      "rcaAccuracy": 1
+    },
+    {
+      "name": "D",
+      "label": "C with learning off",
+      "detection": {
+        "precision": 1,
+        "recall": 0.9842,
+        "f1": 0.992,
+        "falseAlarmsPer1k": 0.0123
+      },
+      "mttdSeconds": 12.4667,
+      "mttrSeconds": 33.7833,
+      "recoverySuccess": 1,
+      "firstActionSuccess": 0.62,
+      "escalation": 0,
+      "rcaAccuracy": 1
+    }
+  ],
+  "headline": {
+    "recoverySuccess": 1,
+    "mttrSeconds": 21.9167,
+    "detectionF1": 0.992,
+    "rcaAccuracy": 1
+  },
+  "learningCurve": [
+    {
+      "index": 1,
+      "on": 1,
+      "off": 1
+    },
+    {
+      "index": 6,
+      "on": 0.5,
+      "off": 0.5
+    },
+    {
+      "index": 11,
+      "on": 0.7273,
+      "off": 0.6364
+    },
+    {
+      "index": 16,
+      "on": 0.75,
+      "off": 0.625
+    },
+    {
+      "index": 21,
+      "on": 0.8095,
+      "off": 0.6667
+    },
+    {
+      "index": 26,
+      "on": 0.8077,
+      "off": 0.6154
+    },
+    {
+      "index": 31,
+      "on": 0.8333,
+      "off": 0.6
+    },
+    {
+      "index": 36,
+      "on": 0.9333,
+      "off": 0.6
+    },
+    {
+      "index": 41,
+      "on": 0.9333,
+      "off": 0.5667
+    },
+    {
+      "index": 46,
+      "on": 0.9667,
+      "off": 0.5667
+    },
+    {
+      "index": 51,
+      "on": 0.9667,
+      "off": 0.5333
+    },
+    {
+      "index": 56,
+      "on": 1,
+      "off": 0.6
+    },
+    {
+      "index": 61,
+      "on": 1,
+      "off": 0.6
+    },
+    {
+      "index": 66,
+      "on": 1,
+      "off": 0.6333
+    },
+    {
+      "index": 71,
+      "on": 1,
+      "off": 0.5667
+    },
+    {
+      "index": 76,
+      "on": 1,
+      "off": 0.6333
+    },
+    {
+      "index": 81,
+      "on": 1,
+      "off": 0.6667
+    },
+    {
+      "index": 86,
+      "on": 1,
+      "off": 0.6
+    },
+    {
+      "index": 91,
+      "on": 1,
+      "off": 0.6333
+    },
+    {
+      "index": 96,
+      "on": 1,
+      "off": 0.6667
+    },
+    {
+      "index": 101,
+      "on": 1,
+      "off": 0.8
+    },
+    {
+      "index": 106,
+      "on": 1,
+      "off": 0.7333
+    },
+    {
+      "index": 111,
+      "on": 1,
+      "off": 0.7
+    },
+    {
+      "index": 116,
+      "on": 1,
+      "off": 0.7667
+    },
+    {
+      "index": 121,
+      "on": 1,
+      "off": 0.7
+    },
+    {
+      "index": 126,
+      "on": 1,
+      "off": 0.6667
+    },
+    {
+      "index": 131,
+      "on": 1,
+      "off": 0.6333
+    },
+    {
+      "index": 136,
+      "on": 1,
+      "off": 0.6
+    },
+    {
+      "index": 141,
+      "on": 1,
+      "off": 0.6333
+    },
+    {
+      "index": 146,
+      "on": 1,
+      "off": 0.6
+    },
+    {
+      "index": 151,
+      "on": 1,
+      "off": 0.6333
+    },
+    {
+      "index": 156,
+      "on": 1,
+      "off": 0.6667
+    },
+    {
+      "index": 161,
+      "on": 1,
+      "off": 0.6
+    },
+    {
+      "index": 166,
+      "on": 1,
+      "off": 0.6333
+    },
+    {
+      "index": 171,
+      "on": 1,
+      "off": 0.6
+    },
+    {
+      "index": 176,
+      "on": 1,
+      "off": 0.6
+    },
+    {
+      "index": 181,
+      "on": 1,
+      "off": 0.6
+    },
+    {
+      "index": 186,
+      "on": 1,
+      "off": 0.6
+    },
+    {
+      "index": 191,
+      "on": 1,
+      "off": 0.6333
+    },
+    {
+      "index": 196,
+      "on": 1,
+      "off": 0.6333
+    },
+    {
+      "index": 201,
+      "on": 1,
+      "off": 0.6333
+    },
+    {
+      "index": 206,
+      "on": 1,
+      "off": 0.7
+    },
+    {
+      "index": 211,
+      "on": 1,
+      "off": 0.6333
+    },
+    {
+      "index": 216,
+      "on": 1,
+      "off": 0.6
+    },
+    {
+      "index": 221,
+      "on": 1,
+      "off": 0.6333
+    },
+    {
+      "index": 226,
+      "on": 1,
+      "off": 0.7
+    },
+    {
+      "index": 231,
+      "on": 1,
+      "off": 0.6667
+    },
+    {
+      "index": 236,
+      "on": 1,
+      "off": 0.6
+    },
+    {
+      "index": 241,
+      "on": 1,
+      "off": 0.6333
+    },
+    {
+      "index": 246,
+      "on": 1,
+      "off": 0.6333
+    },
+    {
+      "index": 251,
+      "on": 1,
+      "off": 0.6
+    },
+    {
+      "index": 256,
+      "on": 1,
+      "off": 0.5333
+    },
+    {
+      "index": 261,
+      "on": 1,
+      "off": 0.5333
+    },
+    {
+      "index": 266,
+      "on": 1,
+      "off": 0.5667
+    },
+    {
+      "index": 271,
+      "on": 1,
+      "off": 0.5667
+    },
+    {
+      "index": 276,
+      "on": 1,
+      "off": 0.5333
+    },
+    {
+      "index": 281,
+      "on": 1,
+      "off": 0.4667
+    },
+    {
+      "index": 286,
+      "on": 1,
+      "off": 0.5
+    },
+    {
+      "index": 291,
+      "on": 1,
+      "off": 0.5667
+    },
+    {
+      "index": 296,
+      "on": 1,
+      "off": 0.5667
+    },
+    {
+      "index": 300,
+      "on": 1,
+      "off": 0.5667
+    }
+  ],
+  "llm": null,
+  "confusion": {
+    "inference-api": {
+      "classes": [
+        "crash",
+        "memory_leak",
+        "cpu_saturation",
+        "latency_spike",
+        "bad_deploy",
+        "data_drift"
+      ],
+      "matrix": [
+        [
+          19,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          19,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          19,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          19,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          19,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          19
+        ]
+      ]
+    },
+    "llm-gateway": {
+      "classes": [
+        "crash",
+        "latency_spike",
+        "provider_rate_limit",
+        "cost_spike",
+        "dependency_loss"
+      ],
+      "matrix": [
+        [
+          19,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          19,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          19,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          19,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          18
+        ]
+      ]
+    },
+    "feature-pipeline": {
+      "classes": [
+        "crash",
+        "cpu_saturation",
+        "dependency_loss",
+        "failing_jobs",
+        "stale_features"
+      ],
+      "matrix": [
+        [
+          19,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          19,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          18,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          18
+        ]
+      ]
+    }
+  }
+}
