@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+/* "Herbal teal" design tokens (Section 9.3). Dark values ready for v2. */
+:root {
+  --bg: #f7faf9;
+  --surface: #ffffff;
+  --border: #dde6e2;
+  --text: #0f1a17;
+  --muted: #55655f;
+  --primary: #0f766e;
+  --primary-hover: #115e59;
+  --accent: #b45309;
+  --healthy: #15803d;
+  --degraded: #a16207;
+  --down: #b91c1c;
+  --recovering: #1d4ed8;
+}
+[data-theme="dark"] {
+  --bg: #0b1412;
+  --surface: #111d1a;
+  --border: #1f2e2a;
+  --text: #e6f0ec;
+  --muted: #9db1aa;
+  --primary: #2dd4bf;
+  --primary-hover: #5eead4;
+  --accent: #f59e0b;
+  --healthy: #4ade80;
+  --degraded: #facc15;
+  --down: #f87171;
+  --recovering: #60a5fa;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-accent: var(--accent);
+  --color-healthy: var(--healthy);
+  --color-degraded: var(--degraded);
+  --color-down: var(--down);
+  --color-recovering: var(--recovering);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+}
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.sr-only-focusable:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent); }
+  100% { box-shadow: 0 0 0 8px transparent; }
+}
+.pulse { animation: pulse-ring 1.4s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .pulse { animation: none; }
+  * { scroll-behavior: auto !important; transition: none !important; }
+}
+.prose-pm h3 { font-weight: 600; margin-top: 0.75rem; }
+.prose-pm ul { list-style: disc; padding-left: 1.25rem; }
