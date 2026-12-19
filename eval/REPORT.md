@@ -1,6 +1,6 @@
 # Sanjeevani benchmark report
 
-Generated 2026-12-18T02:10:01.208Z · git n/a · seed 7 · 300 fault scenarios + 30 fault-free · model: trained (2026-12-17, local (ml/train_local.py running kaggle_train.py unchanged))
+Generated 2026-12-19T14:29:14.344Z · git 66f627d · seed 7 · 300 fault scenarios + 30 fault-free · model: trained (2026-12-17, local (ml/train_local.py running kaggle_train.py unchanged))
 
 All numbers come from `npm run eval` (in-process simulation, autonomous mode, default guardrails). Nothing here is hand-edited.
 
