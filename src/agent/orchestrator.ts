@@ -300,7 +300,23 @@ export async function advance(ctx: AgentContext): Promise<AdvanceResult> {
       case "resolved": {
         if (inc.watchUntil === null) break;
         const last = [...inc.actions].reverse().find((a) => a.status === "succeeded");
-        if (det.signal && currentlyUnhealthy(sobs, det)) {
+        const back = det.signal && currentlyUnhealthy(sobs, det);
+        const now = back ? diagnose(ctx.obs, det, ctx.models, { useClassifier: ctx.useClassifier ?? true }) : null;
+        if (now && inc.diagnosis && now.fault !== inc.diagnosis.fault && now.confidence >= ctx.settings.minConfidence) {
+          // A different fault, not a relapse: the old fix held, and the new
+          // problem gets its own incident (opened below, now that the watch ends).
+          inc.watchUntil = null;
+          if (last) {
+            await stats.record(inc.diagnosis.fault, last.action, true);
+            addEvent(
+              inc,
+              t,
+              "learn",
+              `New, different problem on this service (${faultLabel(now.fault)}): ${last.action} recorded as a success for ${inc.diagnosis.fault}`,
+            );
+          }
+          inc.dirty = true;
+        } else if (back) {
           // Relapse inside the watch window.
           addEvent(inc, t, "detect", `Relapse detected ${(t - (inc.resolvedTick ?? t)) * 5} s after recovery`);
           inc.status = "diagnosing";

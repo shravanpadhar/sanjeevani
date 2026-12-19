@@ -31,6 +31,7 @@ Each entry: what changed, and why.
 - Verification and relapse checks use **current health** (status + rules), not trend features: after a restart the 10-tick slopes still look abnormal for a while and caused false relapses.
 - Verification **fails early after 5 unhealthy probes in a row** instead of waiting the full timeout, so a partial fix doesn't burn the whole window.
 - After resolution there is a **watch window of 15 ticks** (75 s). A relapse inside it reopens the incident and records a failure; success is recorded for learning only when the watch window ends cleanly.
+- **Relapse vs a new fault.** If symptoms return during the watch window, the agent re-diagnoses first. When the new diagnosis confidently names a different fault, the earlier fix is recorded as a success and the new problem gets its own incident; only matching or ambiguous symptoms count as a relapse. Without this, an unrelated fault (found in live testing: a crash right after a data-drift fix) taught the agent that the successful retrain had failed.
 - Playbook priors are **deliberately imperfect** for 5 faults (memory leak, latency spike, cost spike, provider rate limit, data drift): they rank a partial fix first. This is what the learning ablation (C vs D) measures.
 - Incidents store an extra `agent` jsonb column (attempts, verify state, llmNote) so a world can resume between serverless invocations.
 
