@@ -1,0 +1,16 @@
+name: showcase
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Advance showcase world
+        run: |
+          curl -fsS -X POST "$APP_URL/api/cron/showcase" \
+            -H "Authorization: Bearer $CRON_SECRET" --max-time 60
+        env:
+          APP_URL: ${{ secrets.APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
