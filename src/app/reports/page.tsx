@@ -57,8 +57,8 @@ function ReportView() {
                   <XAxis dataKey="action" tick={{ fontSize: 10 }} interval={0} angle={-20} textAnchor="end" height={50} />
                   <YAxis tick={{ fontSize: 11 }} width={30} allowDecimals={false} />
                   <Tooltip />
-                  <Bar dataKey="succeeded" stackId="a" fill="var(--healthy)" />
-                  <Bar dataKey="failed" stackId="a" fill="var(--down)" />
+                  <Bar dataKey="succeeded" stackId="a" fill="var(--healthy)" isAnimationActive={false} />
+                  <Bar dataKey="failed" stackId="a" fill="var(--down)" isAnimationActive={false} />
                 </BarChart>
               </ResponsiveContainer>
             </div>

@@ -14,9 +14,9 @@ export function AblationChart({ configs }: { configs: EvalResults["configs"] }) 
           <YAxis domain={[0, 1]} tick={{ fontSize: 11 }} width={32} />
           <Tooltip />
           <Legend wrapperStyle={{ fontSize: 12 }} />
-          <Bar dataKey="F1" fill="var(--primary)" />
-          <Bar dataKey="Recovery" fill="var(--healthy)" />
-          <Bar dataKey="First action" fill="var(--accent)" />
+          <Bar dataKey="F1" fill="var(--primary)" isAnimationActive={false} />
+          <Bar dataKey="Recovery" fill="var(--healthy)" isAnimationActive={false} />
+          <Bar dataKey="First action" fill="var(--accent)" isAnimationActive={false} />
         </BarChart>
       </ResponsiveContainer>
     </div>
