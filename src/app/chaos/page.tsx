@@ -1,12 +1,12 @@
 "use client";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
 import { FlaskConical, Trash2, Play } from "lucide-react";
 import { FAULTS, FAULT_IDS, SERVICES, SERVICE_IDS, type FaultId, type ServiceId } from "@/sim/catalog";
 import { api, useApi, type ApiError } from "@/hooks/useApi";
 import type { Snapshot } from "@/engine/snapshot";
 import { Badge, Button, Card, CardTitle, PageHeader, StatusBadge } from "@/components/ui";
-import { WorldGate } from "@/components/WorldGate";
+import { WorldGate, useOnTick } from "@/components/WorldGate";
 import { useToast } from "@/components/toast";
 
 function Lab() {
@@ -15,6 +15,7 @@ function Lab() {
   const { data, setData } = useApi<{ snapshot: Snapshot }>("/api/state");
   const [busy, setBusy] = useState<string | null>(null);
   const snap = data?.snapshot;
+  useOnTick(useCallback((snapshot: Snapshot) => setData({ snapshot }), [setData]));
 
   async function run(key: string, fn: () => Promise<{ snapshot: Snapshot }>, okMsg: string) {
     setBusy(key);

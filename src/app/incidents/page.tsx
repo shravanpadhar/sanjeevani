@@ -5,7 +5,7 @@ import { useApi } from "@/hooks/useApi";
 import type { IncidentSummary } from "@/engine/snapshot";
 import { Button, Card, ErrorState, LoadingState, PageHeader } from "@/components/ui";
 import { IncidentFeed } from "@/components/dashboard/IncidentFeed";
-import { WorldGate } from "@/components/WorldGate";
+import { WorldGate, useOnTick } from "@/components/WorldGate";
 
 const STATUSES = ["", "diagnosing", "awaiting_approval", "recovering", "verifying", "resolved", "escalated"];
 
@@ -15,6 +15,7 @@ function List() {
   const [page, setPage] = useState(1);
   const q = new URLSearchParams({ status, service, page: String(page) }).toString();
   const { data, error, loading, reload } = useApi<{ items: IncidentSummary[]; total: number; pageSize: number; tick: number }>(`/api/incidents?${q}`);
+  useOnTick(reload);
   const pages = data ? Math.max(1, Math.ceil(data.total / data.pageSize)) : 1;
   return (
     <div className="space-y-4">

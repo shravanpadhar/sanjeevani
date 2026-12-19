@@ -4,12 +4,13 @@ import { Download } from "lucide-react";
 import { useApi } from "@/hooks/useApi";
 import type { Report } from "@/engine/reports";
 import { Card, CardTitle, EmptyState, ErrorState, LoadingState, MetricTile, PageHeader } from "@/components/ui";
-import { WorldGate } from "@/components/WorldGate";
+import { WorldGate, useOnTick } from "@/components/WorldGate";
 import { fmtPct, fmtSeconds } from "@/lib/format";
 
 function ReportView() {
   const { data, error, loading, reload } = useApi<Report>("/api/reports?scope=world");
-  if (loading) return <LoadingState />;
+  useOnTick(reload);
+  if (loading && !data) return <LoadingState />;
   if (error || !data) return <ErrorState message={error?.message ?? "Failed"} onRetry={reload} />;
   return (
     <div className="space-y-4">
