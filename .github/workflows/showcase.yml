@@ -9,7 +9,11 @@ jobs:
     steps:
       - name: Advance showcase world
         run: |
-          curl -fsS -X POST "$APP_URL/api/cron/showcase" \
+          if [ -z "$APP_URL" ] || [ -z "$CRON_SECRET" ]; then
+            echo "::warning::APP_URL or CRON_SECRET is not set in the repo's Actions secrets; skipping the showcase ping."
+            exit 0
+          fi
+          curl -fsS -X POST "${APP_URL%/}/api/cron/showcase" \
             -H "Authorization: Bearer $CRON_SECRET" --max-time 60
         env:
           APP_URL: ${{ secrets.APP_URL }}
